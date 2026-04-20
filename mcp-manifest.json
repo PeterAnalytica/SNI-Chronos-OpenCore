@@ -1,0 +1,31 @@
+{
+  "mcp_version": "1.0.0",
+  "tool_name": "ASI_Chronos_Security_Copilot",
+  "description": "Sovereign AI Auditor for Microsoft Security Copilot. Provides real-time regulatory auditing and fiscal integrity verification.",
+  "capabilities": [
+    {
+      "id": "audit_as_a_service",
+      "name": "Audit-as-a-Service",
+      "description": "Stateless forensic auditing of financial transaction logs against 2026 global standards."
+    },
+    {
+      "id": "nrs_2026_tax_calc",
+      "name": "Automated NRS 2026 Tax Calculation",
+      "description": "Real-time calculation of the 4% Unified Development Levy and 15% Minimum Effective Tax."
+    },
+    {
+      "id": "ipsas_compliance_check",
+      "name": "IPSAS Compliance Check",
+      "description": "Verification of public sector climate disclosures against IPSAS SRS 1 and IFRS S2."
+    }
+  ],
+  "endpoints": {
+    "audit": "https://api.sil.ltd/v1/chronos/audit",
+    "tax": "https://api.sil.ltd/v1/chronos/tax",
+    "compliance": "https://api.sil.ltd/v1/chronos/compliance"
+  },
+  "auth": {
+    "type": "OAuth2",
+    "scopes": ["audit.read", "tax.write", "compliance.verify"]
+  }
+}

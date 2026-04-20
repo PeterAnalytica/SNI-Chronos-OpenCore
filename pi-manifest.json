@@ -1,0 +1,22 @@
+{
+  "app_id": "aeternas-academy-2026",
+  "name": "Aeternas Academy",
+  "description": "Sovereign TechReg & AI Certification platform for the Pi Network ecosystem.",
+  "category": "Education",
+  "verified": true,
+  "sdk_version": "2026.1.0",
+  "features": {
+    "payments": {
+      "enabled": true,
+      "currency": "Pi",
+      "hooks": ["usePiPurchase"],
+      "callback_url": "https://api.sil.ltd/v1/pi/callback"
+    },
+    "authentication": {
+      "enabled": true,
+      "method": "Pi_Auth_v2"
+    }
+  },
+  "permissions": ["username", "wallet_address", "kyc_status"],
+  "environment": "production"
+}

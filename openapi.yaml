@@ -1,0 +1,64 @@
+openapi: 3.1.0
+info:
+  title: Chronos Sovereign AI Auditor
+  description: API for verifying MSME Grant Eligibility via Zero-Knowledge Proofs and Gemini 3.1 Pro reasoning.
+  version: 1.0.0
+servers:
+  - url: https://ais-pre-i6uxn2hbrak7aj6dye6khh-8542691823.europe-west1.run.app
+    description: Production Server (Lagos Node 01)
+paths:
+  /api/vault/audit/{id}:
+    post:
+      summary: Run Chronos AI Audit
+      description: Triggers the Gemini 3.1 Pro model to audit an MSME application from the Sovereign Vault.
+      operationId: runChronosAudit
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The unique ID of the MSME application in the Sovereign Vault.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful Audit Result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+                    enum: [VERIFIED, FLAGGED]
+                  reason:
+                    type: string
+                  score:
+                    type: integer
+        '500':
+          description: Server Error / Audit Failure
+  /api/health:
+    get:
+      summary: System Health Check
+      description: Returns the real-time vitality and sovereignty metrics of the Lagos Data Embassy.
+      operationId: getSystemHealth
+      responses:
+        '200':
+          description: Health Status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  metrics:
+                    type: object
+                    properties:
+                      Node:
+                        type: string
+                      Latency:
+                        type: string
+                      Sovereignty:
+                        type: string

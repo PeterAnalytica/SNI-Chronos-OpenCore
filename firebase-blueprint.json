@@ -1,0 +1,315 @@
+{
+  "entities": {
+    "Auditor": {
+      "title": "Sovereign Auditor",
+      "description": "A certified auditor on the ASI platform.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["ADMIN", "AUDITOR", "PILOT"] },
+        "certificationStatus": { "type": "string", "enum": ["PENDING", "CERTIFIED", "REVOKED"] },
+        "totalRecovered": { "type": "number" },
+        "lastAuditAt": { "type": "string", "format": "date-time" },
+        "pqcPublicKey": { "type": "string", "description": "Post-Quantum Cryptography Public Key" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Transaction": {
+      "title": "Chronos Transaction",
+      "description": "An anchored transaction on the Sovereign Ledger.",
+      "type": "object",
+      "properties": {
+        "transactionId": { "type": "string" },
+        "actorId": { "type": "string" },
+        "amount": { "type": "number" },
+        "type": { "type": "string", "enum": ["RECOVERY", "SETTLEMENT", "ALLOCATION", "BID"] },
+        "status": { "type": "string", "enum": ["PENDING", "VERIFIED", "ANCHORED", "BLOCKED"] },
+        "chronosHash": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "metadata": { "type": "object" }
+      },
+      "required": ["transactionId", "actorId", "amount", "type", "chronosHash"]
+    },
+    "SovereignVault": {
+      "title": "Sovereign Vault State",
+      "description": "Global state for the Aeternas Sovereign Vault.",
+      "type": "object",
+      "properties": {
+        "key": { "type": "string" },
+        "value": { "type": "object" },
+        "lastUpdatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["key", "value"]
+    },
+    "Beneficiary": {
+      "title": "Beneficiary",
+      "description": "A beneficiary for virtual card transactions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "uid": { "type": "string", "description": "Owner UID" },
+        "name": { "type": "string" },
+        "accountNumber": { "type": "string" },
+        "bankName": { "type": "string" },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "name", "accountNumber", "bankName"]
+    },
+    "VaultStatus": {
+      "title": "Vault Status",
+      "description": "Global operational status of the ASV Enclave.",
+      "type": "object",
+      "properties": {
+        "maintenanceMode": { "type": "boolean" },
+        "maintenanceReason": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "AuditRecord": {
+      "title": "Audit Record",
+      "description": "A record of an inter-agent or residency audit.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["INTER_AGENT", "RESIDENCY"] },
+        "status": { "type": "string", "enum": ["PASSED", "FAILED", "SECURE", "BREACH"] },
+        "deviation": { "type": "number" },
+        "action": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "metadata": { "type": "object" }
+      },
+      "required": ["type", "status", "timestamp"]
+    },
+    "AgentStatus": {
+      "title": "Agent Status",
+      "description": "The current operational status of an ASI agent.",
+      "type": "object",
+      "properties": {
+        "persona": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "STANDBY", "LOCKED"] },
+        "reason": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["persona", "status", "updatedAt"]
+    },
+    "Filing": {
+      "title": "Tax Filing",
+      "description": "A record of a tax filing by Tax-Bot.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string" },
+        "period": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "COMPLETED", "OVERDUE"] },
+        "amount": { "type": "number" },
+        "filedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "period", "status"]
+    },
+    "PayrollRecord": {
+      "title": "Payroll Record",
+      "description": "A record of a payroll outflow.",
+      "type": "object",
+      "properties": {
+        "period": { "type": "string" },
+        "totalOutflow": { "type": "number" },
+        "staffCount": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["period", "totalOutflow"]
+    },
+    "TaxRecord": {
+      "title": "Tax Record",
+      "description": "A record of tax calculated/withheld.",
+      "type": "object",
+      "properties": {
+        "period": { "type": "string" },
+        "whtAmount": { "type": "number" },
+        "type": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["period", "whtAmount"]
+    },
+    "HorizonScan": {
+      "title": "Horizon Scan Result",
+      "description": "A result from the Horizon Scanner.",
+      "type": "object",
+      "properties": {
+        "event": { "type": "string" },
+        "logicChange": { "type": "string" },
+        "strategicMove": { "type": "string" },
+        "type": { "type": "string", "enum": ["RISK", "OPPORTUNITY"] },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["event", "logicChange", "strategicMove", "type", "timestamp"]
+    },
+    "VirtualCard": {
+      "title": "Virtual Card",
+      "description": "A virtual card issued by the ASI Financial Officer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "uid": { "type": "string" },
+        "vNIN": { "type": "string" },
+        "tier": { "type": "string", "enum": ["TIER_1", "TIER_3"] },
+        "status": { "type": "string", "enum": ["ACTIVE", "INACTIVE", "BLOCKED"] },
+        "balance": { "type": "number" },
+        "dailyLimit": { "type": "number" },
+        "spentToday": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "activatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "vNIN", "tier", "status", "balance", "dailyLimit"]
+    },
+    "CardTransaction": {
+      "title": "Card Transaction",
+      "description": "A transaction made using a virtual card.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "cardId": { "type": "string" },
+        "uid": { "type": "string" },
+        "amount": { "type": "number" },
+        "merchant": { "type": "string" },
+        "category": { "type": "string" },
+        "status": { "type": "string", "enum": ["COMPLETED", "PENDING", "BLOCKED"] },
+        "fee": { "type": "number" },
+        "vat": { "type": "number" },
+        "totalCost": { "type": "number" },
+        "isCrossBorder": { "type": "boolean" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "cardId", "uid", "amount", "merchant", "status", "totalCost", "timestamp"]
+    },
+    "User": {
+      "title": "Sovereign User",
+      "description": "A user profile in the ASI ecosystem.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "client"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastLogin": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "twoFactorEnabled": { "type": "boolean" },
+        "twoFactorSecret": { "type": "string" }
+      },
+      "required": ["uid", "role", "status"]
+    },
+    "TradeTransaction": {
+      "title": "Trade Transaction",
+      "description": "A cross-border trade transaction managed by SLCR.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "senderId": { "type": "string" },
+        "receiverId": { "type": "string" },
+        "amount": { "type": "number" },
+        "currency": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "COMPLIANCE_CHECK", "SETTLED", "FAILED"] },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "senderId", "receiverId", "amount", "currency", "status", "timestamp"]
+    },
+    "ComplianceReport": {
+      "title": "Compliance Report",
+      "description": "Compliance status of a trade transaction.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "transactionId": { "type": "string" },
+        "status": { "type": "string", "enum": ["PASSED", "FAILED", "REVIEW_REQUIRED"] },
+        "details": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "transactionId", "status", "timestamp"]
+    },
+    "SettlementRecord": {
+      "title": "Settlement Record",
+      "description": "Final settlement record of a trade.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "transactionId": { "type": "string" },
+        "amount": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "transactionId", "amount", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and identity data."
+    },
+    "/auditors/{auditorId}": {
+      "schema": "Auditor",
+      "description": "Profiles of certified auditors."
+    },
+    "/ledger/{transactionId}": {
+      "schema": "Transaction",
+      "description": "The immutable Chronos Ledger."
+    },
+    "/vault/{vaultId}": {
+      "schema": "SovereignVault",
+      "description": "Global state shards for the Sovereign Vault."
+    },
+    "/vault/status": {
+      "schema": "VaultStatus",
+      "description": "Global operational status of the ASV Enclave."
+    },
+    "/beneficiaries/{beneficiaryId}": {
+      "schema": "Beneficiary",
+      "description": "Beneficiaries for virtual card transactions."
+    },
+    "/audit_results/{auditId}": {
+      "schema": "AuditRecord",
+      "description": "Historical audit results."
+    },
+    "/agents/{agentId}": {
+      "schema": "AgentStatus",
+      "description": "Real-time agent statuses and gates."
+    },
+    "/filings/{filingId}": {
+      "schema": "Filing",
+      "description": "Tax filing records."
+    },
+    "/payroll/{payrollId}": {
+      "schema": "PayrollRecord",
+      "description": "Payroll outflow records."
+    },
+    "/tax_records/{taxId}": {
+      "schema": "TaxRecord",
+      "description": "Tax calculation records."
+    },
+    "/horizon_scans/{scanId}": {
+      "schema": "HorizonScan",
+      "description": "Horizon scanner results."
+    },
+    "/virtual_cards/{cardId}": {
+      "schema": "VirtualCard",
+      "description": "Issued virtual cards."
+    },
+    "/card_transactions/{transactionId}": {
+      "schema": "CardTransaction",
+      "description": "Virtual card transaction history."
+    },
+    "/trade_transactions/{transactionId}": {
+      "schema": "TradeTransaction",
+      "description": "Cross-border trade transactions."
+    },
+    "/compliance_reports/{reportId}": {
+      "schema": "ComplianceReport",
+      "description": "Compliance reports for trades."
+    },
+    "/settlement_records/{recordId}": {
+      "schema": "SettlementRecord",
+      "description": "Settlement records for trades."
+    }
+  }
+}

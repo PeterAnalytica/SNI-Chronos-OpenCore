@@ -1,0 +1,34 @@
+# --- SIL LTD: SECURITY SHIELD ---
+
+# 1. THE SECRETS (CRITICAL)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.pem
+*.key
+
+# 2. THE HEAVY LIFTING (SYSTEM)
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# 3. LOGS & DEBUGGING
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# 4. OS SPECIFIC (KEEP IT CLEAN)
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 5. VERCEL & BUILD ARTIFACTS
+.vercel
+.next/
+out/
+build/

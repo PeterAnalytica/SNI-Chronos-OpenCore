@@ -1,0 +1,227 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: /auditors
+    // Document ID: {auditorId}
+    // Fields:
+    //   - uid: string (required, immutable) - Firebase Auth UID
+    //   - displayName: string (optional, max 100) - Auditor name
+    //   - email: string (required, email format) - Auditor email
+    //   - role: string (required, enum: ADMIN, AUDITOR, PILOT) - Role
+    //   - certificationStatus: string (optional, enum: PENDING, CERTIFIED, REVOKED) - Status
+    //   - totalRecovered: number (optional, positive) - Total recovered amount
+    //   - lastAuditAt: string (optional, ISO 8601) - Last audit timestamp
+    //   - pqcPublicKey: string (optional, max 2000) - PQC Public Key
+    //
+    // Collection: /ledger
+    // Document ID: {transactionId}
+    // Fields:
+    //   - transactionId: string (required, immutable) - Transaction ID
+    //   - actorId: string (required, immutable) - Actor UID
+    //   - amount: number (required, positive) - Amount
+    //   - type: string (required, enum: RECOVERY, SETTLEMENT, ALLOCATION, BID) - Type
+    //   - status: string (optional, enum: PENDING, VERIFIED, ANCHORED, BLOCKED) - Status
+    //   - chronosHash: string (required, immutable) - Ledger Hash
+    //   - timestamp: string (optional, ISO 8601) - Timestamp
+    //   - metadata: map (optional) - Metadata
+    //
+    // Collection: /trade_transactions
+    // Document ID: {transactionId}
+    // Fields:
+    //   - id: string (required, immutable)
+    //   - senderId: string (required, immutable)
+    //   - receiverId: string (required, immutable)
+    //   - amount: number (required, positive)
+    //   - currency: string (required, max 10)
+    //   - status: string (required, enum: PENDING, COMPLIANCE_CHECK, SETTLED, FAILED)
+    //   - timestamp: string (required, ISO 8601)
+    //
+    // Collection: /compliance_reports
+    // Document ID: {reportId}
+    // Fields:
+    //   - id: string (required, immutable)
+    //   - transactionId: string (required, immutable)
+    //   - status: string (required, enum: PASSED, FAILED, REVIEW_REQUIRED)
+    //   - details: string (required, max 1000)
+    //   - timestamp: string (required, ISO 8601)
+    //
+    // Collection: /settlement_records
+    // Document ID: {recordId}
+    // Fields:
+    //   - id: string (required, immutable)
+    //   - transactionId: string (required, immutable)
+    //   - amount: number (required, positive)
+    //   - timestamp: string (required, ISO 8601)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        (get(/databases/$(database)/documents/auditors/$(request.auth.uid)).data.role == 'ADMIN' ||
+          (request.auth.token.email == "delepeters2011@gmail.com" && request.auth.token.email_verified == true));
+    }
+
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isValidString(field, minLen, maxLen) {
+      return request.resource.data[field] is string &&
+             request.resource.data[field].size() >= minLen &&
+             request.resource.data[field].size() <= maxLen;
+    }
+
+    function isPositive(field) {
+      return request.resource.data[field] is number && request.resource.data[field] >= 0;
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidUser(data) {
+      let allowedFields = ['uid', 'email', 'displayName', 'role'];
+      return hasOnlyAllowedFields(allowedFields) &&
+             data.uid is string && data.uid.size() == 28 &&
+             isValidEmail(data.email) &&
+             (!('displayName' in data) || isValidString('displayName', 1, 100)) &&
+             (!('role' in data) || data.role in ['ADMIN', 'USER', 'GUEST']);
+    }
+
+    function isValidAuditor(data) {
+      let allowedFields = ['uid', 'displayName', 'email', 'role', 'certificationStatus', 'totalRecovered', 'lastAuditAt', 'pqcPublicKey'];
+      return hasOnlyAllowedFields(allowedFields) &&
+             data.uid is string && data.uid.size() == 28 &&
+             isValidEmail(data.email) &&
+             data.role in ['ADMIN', 'AUDITOR', 'PILOT'] &&
+             (!('displayName' in data) || isValidString('displayName', 1, 100)) &&
+             (!('certificationStatus' in data) || data.certificationStatus in ['PENDING', 'CERTIFIED', 'REVOKED']) &&
+             (!('totalRecovered' in data) || isPositive('totalRecovered')) &&
+             (!('pqcPublicKey' in data) || isValidString('pqcPublicKey', 1, 2000));
+    }
+
+    function isValidBeneficiary(data) {
+      let allowedFields = ['id', 'uid', 'name', 'accountNumber', 'bankName', 'category', 'createdAt'];
+      return hasOnlyAllowedFields(allowedFields) &&
+             data.uid is string && data.uid.size() == 28 &&
+             isValidString('name', 1, 100) &&
+             isValidString('accountNumber', 1, 50) &&
+             isValidString('bankName', 1, 100) &&
+             (!('category' in data) || isValidString('category', 1, 50));
+    }
+
+    function isValidVirtualCard(data) {
+      let allowedFields = ['id', 'uid', 'vNIN', 'tier', 'status', 'balance', 'dailyLimit', 'spentToday', 'createdAt', 'activatedAt'];
+      return hasOnlyAllowedFields(allowedFields) &&
+             data.uid is string && data.uid.size() == 28 &&
+             data.vNIN is string && data.vNIN.size() == 16 &&
+             data.tier in ['TIER_1', 'TIER_3'] &&
+             data.status in ['ACTIVE', 'INACTIVE', 'BLOCKED'] &&
+             isPositive('balance') &&
+             isPositive('dailyLimit');
+    }
+
+    function isValidCardTransaction(data) {
+      let allowedFields = ['id', 'cardId', 'uid', 'amount', 'merchant', 'category', 'status', 'fee', 'vat', 'totalCost', 'isCrossBorder', 'timestamp'];
+      return hasOnlyAllowedFields(allowedFields) &&
+             data.cardId is string &&
+             data.uid is string && data.uid.size() == 28 &&
+             isPositive('amount') &&
+             isValidString('merchant', 1, 200) &&
+             data.status in ['COMPLETED', 'PENDING', 'BLOCKED'] &&
+             isPositive('totalCost');
+    }
+
+    function isValidVaultStatus(data) {
+      let allowedFields = ['maintenanceMode', 'maintenanceReason', 'updatedAt'];
+      return hasOnlyAllowedFields(allowedFields) &&
+             data.maintenanceMode is bool &&
+             (!('maintenanceReason' in data) || data.maintenanceReason is string);
+    }
+
+    function isValidTradeTransaction(data) {
+      let allowedFields = ['id', 'senderId', 'receiverId', 'amount', 'currency', 'status', 'timestamp'];
+      return hasOnlyAllowedFields(allowedFields) &&
+             data.id is string &&
+             data.senderId is string && data.senderId.size() == 28 &&
+             data.receiverId is string && data.receiverId.size() == 28 &&
+             isPositive('amount') &&
+             isValidString('currency', 1, 10) &&
+             data.status in ['PENDING', 'COMPLIANCE_CHECK', 'SETTLED', 'FAILED'];
+    }
+
+    function isValidComplianceReport(data) {
+      let allowedFields = ['id', 'transactionId', 'status', 'details', 'timestamp'];
+      return hasOnlyAllowedFields(allowedFields) &&
+             data.id is string &&
+             data.transactionId is string &&
+             data.status in ['PASSED', 'FAILED', 'REVIEW_REQUIRED'] &&
+             isValidString('details', 1, 1000);
+    }
+
+    function isValidSettlementRecord(data) {
+      let allowedFields = ['id', 'transactionId', 'amount', 'timestamp'];
+      return hasOnlyAllowedFields(allowedFields) &&
+             data.id is string &&
+             data.transactionId is string &&
+             isPositive('amount');
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (isOwner(userId) || isAdmin());
+      allow create: if isAuthenticated() && isOwner(userId) && isValidUser(request.resource.data) && (isAdmin() || request.resource.data.role != 'ADMIN');
+      allow update: if isAuthenticated() && (isOwner(userId) || isAdmin()) && isValidUser(request.resource.data) && (isAdmin() || request.resource.data.role == resource.data.role);
+      allow delete: if isAdmin();
+    }
+
+    match /auditors/{auditorId} {
+      allow read: if isAuthenticated() && (isOwner(auditorId) || isAdmin());
+      allow create: if isAdmin() && isValidAuditor(request.resource.data);
+      allow update: if isAdmin() && isValidAuditor(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /beneficiaries/{beneficiaryId} {
+      allow read: if isAuthenticated() && isOwner(resource.data.uid);
+      allow create: if isAuthenticated() && isOwner(request.resource.data.uid) && isValidBeneficiary(request.resource.data);
+      allow update: if isAuthenticated() && isOwner(resource.data.uid) && isOwner(request.resource.data.uid) && isValidBeneficiary(request.resource.data);
+      allow delete: if isAuthenticated() && isOwner(resource.data.uid);
+    }
+
+    match /virtual_cards/{cardId} {
+      allow read: if isAuthenticated() && (isOwner(resource.data.uid) || isAdmin());
+      allow create: if isAuthenticated() && isOwner(request.resource.data.uid) && isValidVirtualCard(request.resource.data);
+      allow update: if isAuthenticated() && (isOwner(resource.data.uid) || isAdmin()) && isValidVirtualCard(request.resource.data);
+      allow delete: if isAdmin();
+    }
+  }
+}

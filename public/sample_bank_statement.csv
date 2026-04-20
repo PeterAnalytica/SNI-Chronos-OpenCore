@@ -1,0 +1,49 @@
+Date,Description,Amount,Balance
+2023-10-01,Opening Balance,0.00,1000000.00
+2023-10-02,Vendor Payment - TechCorp,-50000.00,950000.00
+2023-10-02,VAT on Vendor Payment (7.5%),-3750.00,946250.00
+2023-10-05,Client Deposit - MegaCorp,200000.00,1146250.00
+2023-10-05,Stamp Duty Charge,-50.00,1146200.00
+2023-10-10,Vendor Payment - Office Supplies,-10000.00,1136200.00
+2023-10-10,VAT on Office Supplies (7.5%),-750.00,1135450.00
+2023-10-15,Client Deposit - GlobalTrade,500000.00,1635450.00
+2023-10-15,Stamp Duty Charge,-50.00,1635400.00
+2023-10-20,Vendor Payment - Marketing,-100000.00,1535400.00
+2023-10-20,VAT on Marketing (7.5%),-7500.00,1527900.00
+2023-10-25,Client Deposit - LocalRetail,50000.00,1577900.00
+2023-10-25,Stamp Duty Charge,-50.00,1577850.00
+2023-10-28,Transfer to Offshore Account,-500000.00,1077850.00
+2023-10-31,Monthly Account Maintenance Fee,-1000.00,1076850.00
+2023-11-02,Vendor Payment - Consulting,-200000.00,876850.00
+2023-11-02,VAT on Consulting (5.0% - INCORRECT RATE),-10000.00,866850.00
+2023-11-05,Client Deposit - MegaCorp,300000.00,1166850.00
+2023-11-05,Stamp Duty Charge,-50.00,1166800.00
+2023-11-10,Vendor Payment - Logistics,-50000.00,1116800.00
+2023-11-10,VAT on Logistics (7.5%),-3750.00,1113050.00
+2023-11-15,Client Deposit - GlobalTrade,1000000.00,2113050.00
+2023-11-15,Stamp Duty Charge,-50.00,2113000.00
+2023-11-20,Vendor Payment - Software License,-150000.00,1963000.00
+2023-11-20,VAT on Software License (0.0% - MISSING VAT),0.00,1963000.00
+2023-11-25,Client Deposit - LocalRetail,75000.00,2038000.00
+2023-11-25,Stamp Duty Charge,-50.00,2037950.00
+2023-11-28,Transfer to Offshore Account,-1000000.00,1037950.00
+2023-11-30,Monthly Account Maintenance Fee,-1000.00,1036950.00
+2023-12-02,Vendor Payment - Legal Services,-100000.00,936950.00
+2023-12-02,VAT on Legal Services (7.5%),-7500.00,929450.00
+2023-12-05,Client Deposit - MegaCorp,400000.00,1329450.00
+2023-12-05,Stamp Duty Charge,-50.00,1329400.00
+2023-12-10,Vendor Payment - Equipment,-300000.00,1029400.00
+2023-12-10,VAT on Equipment (7.5%),-22500.00,1006900.00
+2023-12-15,Client Deposit - GlobalTrade,1500000.00,2506900.00
+2023-12-15,Stamp Duty Charge,-50.00,2506850.00
+2023-12-20,Vendor Payment - Bonus Payouts,-500000.00,2006850.00
+2023-12-25,Client Deposit - LocalRetail,100000.00,2106850.00
+2023-12-25,Stamp Duty Charge,-50.00,2106800.00
+2023-12-28,Transfer to Offshore Account,-1500000.00,606800.00
+2023-12-31,Monthly Account Maintenance Fee,-1000.00,605800.00
+2026-01-05,Card Fee,-500.00,605300.00
+2026-01-06,SMS Alert Fee,-100.00,605200.00
+2026-01-07,Transfer to Vendor A,-4000.00,601200.00
+2026-01-07,Transfer Fee,-25.00,601175.00
+2026-01-10,Institutional FX Spread Charge,-1500.00,599675.00
+2026-01-15,Loan Interest Charge,-5000.00,594675.00

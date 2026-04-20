@@ -1,0 +1,138 @@
+{
+  "academy": {
+    "title": "Sovereign Intelligence Institute - Master Curriculum",
+    "description": "The definitive 20-module curriculum for architecting Digital Public Infrastructure (DPI) under the AfCFTA.",
+    "phases": [
+      {
+        "phase": "I",
+        "title": "Foundations",
+        "modules": [
+          {
+            "id": "01",
+            "title": "Cryptographic Proofs",
+            "focus": "Chronos Hashing, ML-DSA, and the obsolescence of SHA-256 in the quantum era."
+          },
+          {
+            "id": "02",
+            "title": "Trans-Border Data Law",
+            "focus": "Mapping NDPR, GDPR, and the AU Data Framework. Jurisdictional Firewalls."
+          },
+          {
+            "id": "03",
+            "title": "Computational Forensics",
+            "focus": "Immutable logging, T+0 settlement auditing, and the Sentinel Protocol."
+          },
+          {
+            "id": "04",
+            "title": "Sovereign Liquidity",
+            "focus": "Multi-Rail Liquidity, De-Dollarization, and CBDC/eNaira integration."
+          }
+        ]
+      },
+      {
+        "phase": "II",
+        "title": "Infrastructure",
+        "modules": [
+          {
+            "id": "05",
+            "title": "State-Level Defense",
+            "focus": "Hardening the perimeter against nation-state actors and APTs."
+          },
+          {
+            "id": "06",
+            "title": "Self-Sovereign Identity (SSI)",
+            "focus": "NINAuth, vNIN tokenization, and Open Banking KYC compliance."
+          },
+          {
+            "id": "07",
+            "title": "Blockchain Topology",
+            "focus": "Sybil-resistant networks, FATF Travel Rule enforcement on DEXs."
+          },
+          {
+            "id": "08",
+            "title": "IoT Edge Forensics",
+            "focus": "Securing endpoint data collection and edge-compute sovereignty."
+          }
+        ]
+      },
+      {
+        "phase": "III",
+        "title": "The Vault",
+        "modules": [
+          {
+            "id": "09",
+            "title": "Tier IV Architecture",
+            "focus": "Designing the Aeternas Sovereign Vault (ASV) for 99.995% uptime."
+          },
+          {
+            "id": "10",
+            "title": "PQC (Lattice-Based)",
+            "focus": "Implementing NIST 2026 Post-Quantum Cryptography standards."
+          },
+          {
+            "id": "11",
+            "title": "Cyber-Physical Markers",
+            "focus": "Binding digital assets to physical infrastructure via cryptographic anchors."
+          },
+          {
+            "id": "12",
+            "title": "Agentic AI Economics",
+            "focus": "The financial models of autonomous agents operating on the Sovereign Rail."
+          }
+        ]
+      },
+      {
+        "phase": "IV",
+        "title": "Global Markets",
+        "modules": [
+          {
+            "id": "13",
+            "title": "Geopatriation",
+            "focus": "Repatriating offshore data silos back to sovereign soil."
+          },
+          {
+            "id": "14",
+            "title": "Confidential Computing",
+            "focus": "Hardware-Root-of-Trust (RoT), Intel SGX, and ARM TrustZone."
+          },
+          {
+            "id": "15",
+            "title": "0-Day GAN Threat Neutralization",
+            "focus": "Defending against AI-generated zero-day exploits and deepfakes."
+          },
+          {
+            "id": "16",
+            "title": "Tokenized Reserves",
+            "focus": "Fractionalizing sovereign assets and managing tokenized treasuries."
+          }
+        ]
+      },
+      {
+        "phase": "V",
+        "title": "The Elite Gaps",
+        "modules": [
+          {
+            "id": "17",
+            "title": "DPI Resilience",
+            "focus": "Stress-testing Digital Public Infrastructure against catastrophic failure."
+          },
+          {
+            "id": "18",
+            "title": "Agentic Governance",
+            "focus": "Decentralized Autonomous Boards (DABs) and algorithmic law."
+          },
+          {
+            "id": "19",
+            "title": "RWA Tokenization",
+            "focus": "Real-World Asset tokenization under AfCFTA regulatory frameworks."
+          },
+          {
+            "id": "20",
+            "title": "Capstone: National Defense Grid",
+            "focus": "Synthesizing all modules to architect a unified, quantum-resistant national grid."
+          }
+        ]
+      }
+    ]
+  }
+}

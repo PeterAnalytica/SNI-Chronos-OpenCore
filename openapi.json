@@ -1,0 +1,280 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Aeternas Sovereign OS API",
+    "description": "The Sovereign Infrastructure Logic (SIL) API for Digital Public Infrastructure, TechReg audits, and fiscal orchestration.",
+    "version": "2.5.0",
+    "contact": {
+      "name": "Sovereign Infrastructure Logic",
+      "url": "https://acasovereign.online",
+      "email": "delepeters2011@gmail.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://ais-dev-i6uxn2hbrak7aj6dye6khh-8542691823.europe-west1.run.app",
+      "description": "Aeternas Sovereign OS Production"
+    }
+  ],
+  "paths": {
+    "/api/governor/scan": {
+      "get": {
+        "summary": "Regulatory Evolution Scan",
+        "description": "Performs a real-time scan of Nigerian regulatory updates (ISA 2026, NDPA 2023) using Gemini 3 Flash.",
+        "responses": {
+          "200": {
+            "description": "Regulatory Alert for the Governor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": { "type": "string" },
+                    "impact": { "type": "string" },
+                    "message": { "type": "string" },
+                    "timestamp": { "type": "string" },
+                    "source": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/horizon/scan": {
+      "post": {
+        "summary": "Horizon Risk/Opportunity Scan",
+        "description": "Scans for global and local digital governance trends and AI regulations.",
+        "responses": {
+          "200": {
+            "description": "List of Risks and Opportunities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "event": { "type": "string" },
+                      "logicChange": { "type": "string" },
+                      "strategicMove": { "type": "string" },
+                      "type": { "type": "string", "enum": ["RISK", "OPPORTUNITY"] }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/billing/invoice": {
+      "post": {
+        "summary": "Generate Forensic Recovery Invoice",
+        "description": "Calculates a 10% commission on recovered funds and generates a Flutterwave invoice.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "amountRecovered": { "type": "number" },
+                  "userEmail": { "type": "string" }
+                },
+                "required": ["amountRecovered", "userEmail"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Invoice generated successfully"
+          }
+        }
+      }
+    },
+    "/api/vault/payment/pi/approve": {
+      "post": {
+        "summary": "Approve Pi Network Payment",
+        "description": "Notifies the server to approve a Pi payment via the Pi Network API.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "paymentId": { "type": "string" }
+                },
+                "required": ["paymentId"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Payment approved"
+          }
+        }
+      }
+    },
+    "/api/idice/attest": {
+      "post": {
+        "summary": "iDICE Hardware Attestation",
+        "description": "Performs a FIPS 140-3 compliant hardware handshake for the iDICE Startup Bridge.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "deviceId": { "type": "string" },
+                  "hardware_hash": { "type": "string" }
+                },
+                "required": ["deviceId", "hardware_hash"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Hardware Attestation Token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deviceId": { "type": "string" },
+                    "status": { "type": "string" },
+                    "compliance": { "type": "string" },
+                    "token": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/audit/sovereign/verify/{txid}": {
+      "get": {
+        "summary": "Verify Sovereign Transaction",
+        "description": "Verifies a transaction ID against the Sovereign Vault's cryptographic anchors.",
+        "parameters": [
+          {
+            "name": "txid",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Audit Verification Result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "transaction_id": { "type": "string" },
+                    "status": { "type": "string" },
+                    "compliance_score": { "type": "number" },
+                    "timestamp": { "type": "string" },
+                    "integrity_hash": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pilot/onboard": {
+      "post": {
+        "summary": "Onboard a Sovereign Pilot",
+        "description": "Onboards a user via the iDICE Startup Bridge Protocol. Requires hardware attestation.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nin": {
+                    "type": "string",
+                    "description": "11-digit National Identification Number",
+                    "example": "12345678901"
+                  }
+                },
+                "required": ["nin"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful onboarding",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": { "type": "string" },
+                    "did": { "type": "string" },
+                    "chronos_logic": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/audit/firs/verify/{tin}": {
+      "get": {
+        "summary": "Verify FIRS Tax Clearance",
+        "parameters": [
+          {
+            "name": "tin",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "TCC Verification Result"
+          }
+        }
+      }
+    },
+    "/api/vault/payment/pi": {
+      "post": {
+        "summary": "Settle Pi Network Payment",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "paymentId": { "type": "string" },
+                  "txid": { "type": "string" },
+                  "amount": { "type": "number" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Payment Settled and Anchored"
+          }
+        }
+      }
+    }
+  }
+}

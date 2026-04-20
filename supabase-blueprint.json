@@ -1,0 +1,63 @@
+{
+  "entities": {
+    "Transaction": {
+      "title": "Bank Transaction",
+      "description": "A single financial transaction shard for forensic analysis.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique transaction ID" },
+        "statement_id": { "type": "string", "description": "Reference to the bank statement" },
+        "amount": { "type": "number", "description": "Transaction amount in NGN" },
+        "description": { "type": "string", "description": "Transaction narrative" },
+        "is_leak": { "type": "boolean", "description": "True if identified as a financial leakage" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "statement_id", "amount"]
+    },
+    "AuditReport": {
+      "title": "Forensic Audit Report",
+      "description": "The result of an ASI forensic sweep, sealed by ASV.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "statement_id": { "type": "string" },
+        "recovery_total": { "type": "number" },
+        "findings": { "type": "array", "items": { "type": "object" } },
+        "status": { "type": "string", "enum": ["PENDING_ASV_SEAL", "SEALED_AND_VERIFIED"] },
+        "asv_signature": { "type": "string", "description": "ML-DSA-65 PQC Signature" },
+        "jurisdiction": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["statement_id", "recovery_total", "status"]
+    },
+    "EnclaveVault": {
+      "title": "Sovereign Enclave Vault",
+      "description": "Secure storage for sensitive sovereign data shards.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "transaction_id": { "type": "string" },
+        "amount": { "type": "number" },
+        "status": { "type": "string" },
+        "audit_hash": { "type": "string" },
+        "node_activated_at": { "type": "string", "format": "date-time" },
+        "metadata": { "type": "object" }
+      }
+    }
+  },
+  "tables": {
+    "transactions": {
+      "schema": "Transaction",
+      "description": "Raw transaction data for forensic ingestion."
+    },
+    "audit_reports": {
+      "schema": "AuditReport",
+      "description": "Sealed forensic reports."
+    },
+    "enclave_vault": {
+      "schema": "EnclaveVault",
+      "description": "The immutable ledger of the Sovereign Vault."
+    }
+  }
+}

@@ -1,6 +1,6 @@
-# Sovereign Novalex Intelligence (SNI): The Automated Probity Engine for Sovereign Nations.
+# SOVRA Open: The Automated Probity Engine for Sovereign Nations.
 
-SNI is a Digital Public Infrastructure (DPI) tool designed to provide real-time visibility into institutional data. It utilizes Forensic Logic Synthesis to identify systemic friction and automate regulatory compliance.
+SOVRA Ooen is a Digital Public Infrastructure (DPI) tool designed to provide real-time visibility into institutional data. It utilizes Forensic Logic Synthesis to identify systemic friction and automate regulatory compliance.
 Note: SIL Ltd is an Infrastructure Technology Provider.
 
 🚀 Live Infrastructure & Deployment
